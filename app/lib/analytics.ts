@@ -6,20 +6,30 @@
 
 type GtagFn = (...args: unknown[]) => void;
 
-/**
- * The form names double as the event's `form` parameter, so GA4 can report
- * each conversion separately:
- *   request_access   - asked for the offering memorandum (the main lead)
- *   subscribe        - completed the subscription details
- *   borrower_inquiry - borrower loan enquiry (a different audience entirely)
- */
-export type ConversionForm = "request_access" | "subscribe" | "borrower_inquiry";
+// One event name per kind of conversion, on purpose. A key event is counted by
+// name, so if the borrower form shared the investor event, an ad campaign
+// optimizing for the investor conversion would be rewarded for borrower
+// enquiries, which are a different audience entirely.
+//
+//   request_access   -> generate_lead          the memorandum request: THE investor
+//                                               lead, and the event to star as a key
+//                                               event and import into Google Ads
+//   subscribe        -> subscription_submitted a later step for a person who already
+//                                               requested access; track it, but keep
+//                                               it out of the lead count
+//   borrower_inquiry -> borrower_inquiry       loan enquiries from borrowers
+const EVENT_NAME = {
+  request_access: "generate_lead",
+  subscribe: "subscription_submitted",
+  borrower_inquiry: "borrower_inquiry",
+} as const;
+
+export type ConversionForm = keyof typeof EVENT_NAME;
 
 export function trackLead(form: ConversionForm): void {
   if (typeof window === "undefined") return;
   const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
   if (typeof gtag !== "function") return;
-  // `generate_lead` is GA4's recommended event for a submitted enquiry, and it
-  // can be marked a key event (and imported into Google Ads) without code.
-  gtag("event", "generate_lead", { form });
+  // `form` stays on every event so reports can still be split by form.
+  gtag("event", EVENT_NAME[form], { form });
 }
