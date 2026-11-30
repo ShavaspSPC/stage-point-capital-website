@@ -1,9 +1,10 @@
 // The canonical roster, titles, and biographies for the firm.
 //
-// One source of truth on purpose: /management-bios and the team section of the
-// note offering page both read from here, so a title can never say one thing on
-// the corporate site and something else on the offering. Titles and bio text
-// are reproduced from stagepointcapital.com, which is authoritative.
+// One source of truth on purpose: each person's own page (/<slug>), the
+// /management-bios index and the team section of the note offering page all
+// read from here, so a title can never say one thing on the corporate site and
+// something else on the offering. Titles and bio text are reproduced from
+// stagepointcapital.com, which is authoritative.
 
 export type TeamMember = {
   slug: string;
@@ -106,6 +107,24 @@ export const ADVISORY_BOARD: AdvisoryMember[] = [
     bio: "Based in Naples, FL. Neapolitan Enterprises is a property management company that owns and operates Third Street South, the birthplace of Old Naples and one of that city's largest owners of residential, retail and office properties.",
   },
 ];
+
+export function findMember(slug: string): TeamMember | undefined {
+  return MANAGEMENT.find((m) => m.slug === slug);
+}
+
+/**
+ * The opening of a biography, cut at a sentence end where one falls inside the
+ * limit and at a word otherwise. Used for the index page's previews and for
+ * meta descriptions, so neither ever ends mid-word.
+ */
+export function bioExcerpt(member: TeamMember, maxChars: number): string {
+  const text = member.bio[0];
+  if (text.length <= maxChars) return text;
+  const window = text.slice(0, maxChars);
+  const sentenceEnd = Math.max(window.lastIndexOf(". "), window.lastIndexOf(".”"));
+  if (sentenceEnd > maxChars * 0.5) return window.slice(0, sentenceEnd + 1);
+  return window.slice(0, window.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…";
+}
 
 /** Initials for the tile shown when a member has no photograph on file. */
 export function initialsOf(name: string): string {

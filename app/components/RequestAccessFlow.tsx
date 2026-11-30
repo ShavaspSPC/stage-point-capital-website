@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { trackLead } from "../lib/analytics";
 import { NOTE_TERMS, termFormLabel } from "../lib/rates";
 import { StepIndicator } from "./StepIndicator";
 
@@ -280,6 +281,7 @@ export function RequestAccessFlow() {
       } catch {
         // Pre-fill is a convenience only; never block submission on it.
       }
+      trackLead("request_access");
       setStep("success");
     } catch {
       setError("We could not reach the server. Please check your connection and try again.");

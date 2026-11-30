@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { ScrollReveal } from "../components/ScrollReveal";
+
+// The bare firm name was the whole home page title, which says nothing about
+// what the firm does to someone scanning search results. `absolute` skips the
+// "| Stage Point Capital" suffix the layout adds elsewhere.
+export const metadata: Metadata = {
+  title: { absolute: "Stage Point Capital | Private Real Estate Lender, New York" },
+};
 
 // Home. The single photographic moment of the site lives here; every interior
 // page opens on type instead, so the skyline keeps its weight.

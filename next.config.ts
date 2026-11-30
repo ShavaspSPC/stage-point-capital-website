@@ -9,14 +9,11 @@ const nextConfig: NextConfig = {
       { source: "/stagepointfund-1", destination: "/stage-point-fund", permanent: true },
       { source: "/stagepointmaster-1", destination: "/stage-point-master", permanent: true },
 
-      // Each management biography was its own page on the live site. They are
-      // now sections of a single page, each with an anchor named for the slug,
-      // so an old link lands on that person's section.
-      { source: "/whitney-quillen", destination: "/management-bios#whitney-quillen", permanent: true },
-      { source: "/sanjeev-khurana", destination: "/management-bios#sanjeev-khurana", permanent: true },
-      { source: "/clayton-rice", destination: "/management-bios#clayton-rice", permanent: true },
-      { source: "/michael-shore", destination: "/management-bios#michael-shore", permanent: true },
-      { source: "/shavasp-quillen", destination: "/management-bios#shavasp-quillen", permanent: true },
+      // The management biographies (/whitney-quillen, /sanjeev-khurana and so
+      // on) are real pages again, at the same addresses as on the live site, so
+      // they need no redirect. They briefly redirected to a #fragment on
+      // /management-bios, which search engines ignore; Google's data showed
+      // those pages were the site's second-largest source of visits.
       // James Morgan is no longer with the firm's published roster. The old bio
       // URL still redirects to the team page so inbound links land somewhere
       // sensible rather than on a 404.
@@ -35,6 +32,9 @@ const nextConfig: NextConfig = {
       { source: "/apply-for-access", destination: "/request-access", permanent: true },
       // Scheduling lives on the contact page.
       { source: "/calendly", destination: "/contact", permanent: true },
+      // A duplicate of the contact page that Squarespace created ("-1" is its
+      // collision suffix). Google still crawls it and was reporting a 404.
+      { source: "/contact-us-1", destination: "/contact", permanent: true },
       // Near-empty shells on the old site (a member-area placeholder).
       { source: "/member-site-homepage-2", destination: "/", permanent: true },
       { source: "/member-site-homepage-2-1", destination: "/", permanent: true },

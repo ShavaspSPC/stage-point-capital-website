@@ -5,7 +5,7 @@ import { ScrollReveal } from "./ScrollReveal";
 import { MANAGEMENT, initialsOf } from "../lib/team";
 
 // Titles come from app/lib/team.ts, the same source the corporate
-// /management-bios page reads. They used to be hardcoded here and had drifted
+// /management-bios page and each person's own page read. They used to be hardcoded here and had drifted
 // out of step with the titles published on stagepointcapital.com.
 //
 // The whole roster is shown rather than a fixed-length slice: a slice silently
@@ -30,7 +30,7 @@ export function Team() {
           {TEAM.map((member, i) => (
             <ScrollReveal key={member.slug} delay={i * 0.05} className="h-full">
               <Link
-                href={`/management-bios#${member.slug}`}
+                href={`/${member.slug}`}
                 aria-label={`${member.name}, ${member.shortTitle}. Read biography.`}
                 className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-neutral-border bg-neutral-paper transition-[box-shadow,transform,border-color] duration-[240ms] ease-out-soft hover:-translate-y-0.5 hover:border-steel-teal hover:shadow-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
               >

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircleIcon } from "@phosphor-icons/react";
+import { trackLead } from "../../lib/analytics";
 import { OFFICE } from "./siteNavigation";
 
 // Field styling matches the admin's InvestorForm so every form in the project
@@ -104,6 +105,7 @@ export function BorrowerLoanForm() {
         setSending(false);
         return;
       }
+      trackLead("borrower_inquiry");
       setSent(true);
     } catch {
       setError("Could not reach the server. Please try again.");

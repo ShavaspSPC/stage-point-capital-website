@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { trackLead } from "../lib/analytics";
 import { NOTE_TERMS } from "../lib/rates";
 import { COUNTRIES, US_STATES } from "../lib/addressData";
 import { StepIndicator, type FlowStep } from "./StepIndicator";
@@ -256,6 +257,7 @@ export function SubscriptionFlow() {
         setSubmitting(false);
         return;
       }
+      trackLead("subscribe");
       setStep("success");
     } catch {
       setError("We could not reach the server. Please check your connection and try again.");
