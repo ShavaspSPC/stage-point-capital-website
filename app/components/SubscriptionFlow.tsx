@@ -520,7 +520,7 @@ export function SubscriptionFlow() {
                 <input id="principalAmount" className={inputClass} placeholder="$500,000"
                   value={form.principalAmount} onChange={(e) => update("principalAmount", e.target.value)} />
                 <p className="text-[12.5px] text-neutral-mist">
-                  Minimum $200,000 for an individual investor, $1,000,000 for an entity investor.
+                  Minimum investment $100,000.
                 </p>
               </div>
 

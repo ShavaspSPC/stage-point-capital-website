@@ -14,7 +14,7 @@ type Point = { m: number; value: number };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const PRINCIPAL_MIN = 200_000;
+const PRINCIPAL_MIN = 100_000;
 const PRINCIPAL_MAX_SLIDER = 2_000_000;
 const PRINCIPAL_MAX = 50_000_000;
 
@@ -532,10 +532,10 @@ export function NoteCalculator() {
     principal === 0
       ? "Enter an amount to see a projection."
       : principal < PRINCIPAL_MIN
-        ? "Below the $200,000 individual investor minimum."
+        ? "Below the $100,000 minimum investment."
         : principal >= PRINCIPAL_MAX
           ? "Estimates are capped at $50,000,000."
-          : "$200,000 minimum for individual investors, $1,000,000 for entities.";
+          : "$100,000 minimum investment.";
 
   const chartSummary = `Projected value of ${formatCurrency(principal)} over ${term.full} at ${term.annual}, ${
     reinvest ? "with interest reinvested monthly" : "with interest paid in cash each quarter"
@@ -604,7 +604,7 @@ export function NoteCalculator() {
                       aria-describedby="calc-principal-hint"
                       value={principal === 0 ? "" : WHOLE_NUMBER.format(principal)}
                       onChange={handlePrincipalChange}
-                      placeholder="200,000"
+                      placeholder="100,000"
                       className="w-full border-b-2 border-neutral-border bg-transparent font-[family-name:var(--font-sans)] text-2xl font-bold text-institutional-navy outline-none transition-colors duration-150 ease-out-soft focus:border-steel-teal"
                     />
                   </div>

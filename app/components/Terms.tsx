@@ -1,7 +1,7 @@
 import { ScrollReveal } from "./ScrollReveal";
 
 const KEY_TERMS = [
-  { label: "Minimum investment", value: "$200,000 for an individual investor, $1,000,000 for an entity investor" },
+  { label: "Minimum investment", value: "$100,000" },
   { label: "Eligible investors", value: "Accredited and qualified investors" },
 ];
 

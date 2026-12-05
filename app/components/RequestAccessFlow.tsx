@@ -7,10 +7,11 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { trackLead } from "../lib/analytics";
 
 // NOTE FOR COUNSEL: this is a single short form that releases the Private
-// Placement Memorandum. It takes a self-certification only. Verification
-// happens before any sale: the PPM's method rests on the minimum investment
-// amounts plus the written certification and no-third-party-financing
-// representation collected at subscription. All wording below must be reviewed
+// Placement Memorandum. It is NOT the Rule 506(c) verification step. It takes
+// a self-certification only, and the $100,000 minimum investment is below the
+// amounts ($200,000 natural persons, $1,000,000 entities) in the SEC staff's
+// March 2025 letter on relying on a minimum investment. Verification before any
+// sale therefore needs its own procedure. All wording below must be reviewed
 // and approved.
 
 const INVESTOR_TYPES = [
@@ -21,7 +22,8 @@ const INVESTOR_TYPES = [
 ];
 
 const INVESTMENT_RANGES = [
-  "$200,000 to $500,000",
+  "$100,000 to $250,000",
+  "$250,000 to $500,000",
   "$500,000 to $1,000,000",
   "$1,000,000 to $2,500,000",
   "$2,500,000 or more",

@@ -12,7 +12,7 @@ const BENEFITS = [
   },
   {
     title: "Accessible minimum",
-    body: "A $200,000 minimum for individual investors, $1,000,000 for entities.",
+    body: "A $100,000 minimum investment, for individuals and entities alike.",
   },
 ];
 
