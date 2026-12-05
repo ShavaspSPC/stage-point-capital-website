@@ -28,13 +28,6 @@ export const NOTE_TERMS: NoteTerm[] = [
   { months: 60, short: "60 mo", full: "5 years (60 months)", monthly: "0.79741%", annualSimple: "9.5689%", annual: "10.00%", annualValue: 10.0, airtableOption: "5 Yr." },
 ];
 
-// Label shown in the request form's term dropdown. This exact string is what a
-// lead submits, so it is also the lookup key used to resolve the CRM option in
-// lib/airtable.ts. Both sides derive from here, so they cannot drift apart.
-export function termFormLabel(term: NoteTerm): string {
-  return `${term.full} at ${term.annual}`;
-}
-
 export const YIELD_LOW = NOTE_TERMS[0].annual;
 export const YIELD_HIGH = NOTE_TERMS[NOTE_TERMS.length - 1].annual;
 

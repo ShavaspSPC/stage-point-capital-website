@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createLeadRecord } from "@/app/lib/airtable";
 
-// Shape of a submitted access request. Kept in sync with the client flow in
+// Shape of a submitted memorandum request. Kept in sync with the client form in
 // app/components/RequestAccessFlow.tsx.
 type RequestAccessPayload = {
   firstName: string;
@@ -10,21 +10,7 @@ type RequestAccessPayload = {
   phone?: string;
   investorType: string;
   investmentRange: string;
-  preferredTerm?: string;
-  accreditationBasis: string;
-  incomeDocsAvailable?: string;
-  netWorthDocsAvailable?: string;
-  licenseType?: string;
-  licenseActive?: string;
-  entityAssetRange?: string;
-  entityEquityOwnerCount?: string;
-  entityAllOwnersAccredited?: string;
-  institutionType?: string;
-  entityFormationDate?: string;
-  custodianName?: string;
-  thirdPartyFinancing: string;
-  howHeard?: string;
-  verificationAcknowledged: boolean;
+  accreditedAcknowledged: boolean;
   noOfferAcknowledged: boolean;
 };
 
@@ -42,17 +28,13 @@ function validate(body: unknown): { ok: true; data: RequestAccessPayload } | { o
   const email = str(b.email);
   const investorType = str(b.investorType);
   const investmentRange = str(b.investmentRange);
-  const accreditationBasis = str(b.accreditationBasis);
-  const thirdPartyFinancing = str(b.thirdPartyFinancing);
 
   if (!firstName || !lastName) return { ok: false, error: "Please provide your first and last name." };
   if (!EMAIL_RE.test(email)) return { ok: false, error: "Please provide a valid email address." };
   if (!investorType) return { ok: false, error: "Please select an investor type." };
   if (!investmentRange) return { ok: false, error: "Please select an intended investment amount." };
-  if (!accreditationBasis) return { ok: false, error: "Please indicate the basis for your eligibility." };
-  if (!thirdPartyFinancing) return { ok: false, error: "Please answer the third-party financing question." };
-  if (b.verificationAcknowledged !== true) {
-    return { ok: false, error: "Please acknowledge the verification certification." };
+  if (b.accreditedAcknowledged !== true) {
+    return { ok: false, error: "Please confirm that you are an accredited investor." };
   }
   if (b.noOfferAcknowledged !== true) {
     return { ok: false, error: "Please acknowledge the information-only notice." };
@@ -67,21 +49,7 @@ function validate(body: unknown): { ok: true; data: RequestAccessPayload } | { o
       phone: str(b.phone) || undefined,
       investorType,
       investmentRange,
-      preferredTerm: str(b.preferredTerm) || undefined,
-      accreditationBasis,
-      incomeDocsAvailable: str(b.incomeDocsAvailable) || undefined,
-      netWorthDocsAvailable: str(b.netWorthDocsAvailable) || undefined,
-      licenseType: str(b.licenseType) || undefined,
-      licenseActive: str(b.licenseActive) || undefined,
-      entityAssetRange: str(b.entityAssetRange) || undefined,
-      entityEquityOwnerCount: str(b.entityEquityOwnerCount) || undefined,
-      entityAllOwnersAccredited: str(b.entityAllOwnersAccredited) || undefined,
-      institutionType: str(b.institutionType) || undefined,
-      entityFormationDate: str(b.entityFormationDate) || undefined,
-      custodianName: str(b.custodianName) || undefined,
-      thirdPartyFinancing,
-      howHeard: str(b.howHeard) || undefined,
-      verificationAcknowledged: true,
+      accreditedAcknowledged: true,
       noOfferAcknowledged: true,
     },
   };

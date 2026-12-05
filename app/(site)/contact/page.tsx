@@ -40,7 +40,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Contact Us"
-        lede="The firm is based in Midtown Manhattan. Call the office during business hours, or use the route below that fits what you need."
+        lede="Call us for more information."
       />
 
       <section className="bg-neutral-white">

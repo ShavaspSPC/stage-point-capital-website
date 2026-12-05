@@ -11,7 +11,7 @@ import { SITE_URL, absoluteUrl } from "../../lib/site";
 export const metadata: Metadata = {
   title: "Management Bios",
   description:
-    "Biographies of the Stage Point Capital management team: Whitney Quillen, Sanjeev Khurana, Clayton Rice, Michael Shore, and Shavasp Quillen.",
+    "Biographies of the Stage Point Capital management team: Whitney Quillen, Sanjeev Khurana, Clayton Rice, Michael Shore, Shavasp Quillen, and James Karasyov.",
 };
 
 // The index of the team. Each person's full biography lives on their own page

@@ -9,7 +9,7 @@
 // Both forms stay functional even before the token is set: without a token a
 // submission is logged and accepted rather than failing.
 
-import { NOTE_TERMS, termFormLabel } from "./rates";
+import { NOTE_TERMS } from "./rates";
 
 export const AIRTABLE_BASE_ID = "appzKzsbGiYEqxXMn";
 export const AIRTABLE_TABLE_ID = "tblul4fGlzp75AHvQ"; // "Contact" table
@@ -169,20 +169,6 @@ const OPTIONAL_WRITE_FIELDS: string[] = [
 // writeWithFieldFallback, which is what makes an explicit check worth having.
 export const MAPPED_FIELD_NAMES: string[] = Object.values(FIELDS);
 
-// term label (from lib/rates.termFormLabel) -> "Current Note Term" select
-// option, derived from the canonical schedule so labels and CRM options
-// cannot drift apart.
-//
-// Airtable has no API for adding select choices (the update-field endpoint
-// takes only name and description). Instead, `typecast: true` on the record
-// write creates a missing option automatically. Each term maps to a label
-// matching the field's existing terse style, so created options stay
-// consistent with "1 Yr." / "3 Yr." rather than the verbose form wording.
-// "1 Yr.", "3 Yr." and "5 Yr." already exist; the rest are created on first use.
-const NOTE_TERM_MAP: Record<string, string> = Object.fromEntries(
-  NOTE_TERMS.map((term) => [termFormLabel(term), term.airtableOption]),
-);
-
 type ContactSnapshot = { id: string; notes: string; status: string[]; fields: Record<string, unknown> };
 
 // Looks up a Contact record by email regardless of its current status. This
@@ -322,19 +308,6 @@ async function upsertContactRecord(
 // Lead capture ("/request-access" - top of funnel, range + self-attestation)
 // ---------------------------------------------------------------------------
 
-// Readable labels for the accreditation self-attestation slugs. Matches the
-// categories in PPM Section VI so lead-stage and subscription-stage data use
-// the same vocabulary.
-const ACCREDITATION_LABELS: Record<string, string> = {
-  income: "Income Test ($200k individual / $300k joint)",
-  "net-worth": "Net Worth Test (over $1,000,000 excluding primary residence)",
-  professional: "Professional Certification (Series 7, 65, or 82)",
-  "entity-assets": "Entity Test (not formed for this purpose, over $5,000,000 in assets)",
-  "all-equity-accredited": "All-Equity-Owner Test (all equity owners are accredited)",
-  institutional: "Institutional Investor (bank, insurance company, RIC, BDC, or similar)",
-  unsure: "Unsure, wants to discuss",
-};
-
 export type AccessLead = {
   firstName: string;
   lastName: string;
@@ -342,55 +315,25 @@ export type AccessLead = {
   phone?: string;
   investorType: string;
   investmentRange: string;
-  preferredTerm?: string;
-  accreditationBasis: string;
-  // Branch-specific substantiation, present only for the accreditationBasis
-  // selected on the client; all optional since only one branch applies.
-  incomeDocsAvailable?: string;
-  netWorthDocsAvailable?: string;
-  licenseType?: string;
-  licenseActive?: string;
-  entityAssetRange?: string;
-  entityEquityOwnerCount?: string;
-  entityAllOwnersAccredited?: string;
-  institutionType?: string;
-  entityFormationDate?: string;
-  custodianName?: string;
-  thirdPartyFinancing: string;
-  howHeard?: string;
-  verificationAcknowledged: boolean;
+  accreditedAcknowledged: boolean;
   noOfferAcknowledged: boolean;
 };
 
 // The lead's self-reported detail that has no dedicated column goes into Notes.
-// This is also the record of the Rule 506(c) "reasonable steps to verify"
-// facts collected at intake, so every substantiating answer is captured, not
-// just the top-level category.
+// The first line is also how the admin recognises a record as a website lead
+// (see mapAdminRecord), so its wording stays as it is even though the form now
+// speaks of the Private Placement Memorandum.
 function buildLeadNotes(lead: AccessLead): string {
   const yesNo = (b: boolean) => (b ? "Yes" : "No");
-  const lines = [
+  return [
     "Source: website Request the Offering Memorandum form",
     `Submitted: ${new Date().toISOString()}`,
     `Investor type: ${lead.investorType}`,
     `Intended investment: ${lead.investmentRange}`,
-    `Preferred term: ${lead.preferredTerm || "No preference"}`,
-    `Accreditation basis: ${ACCREDITATION_LABELS[lead.accreditationBasis] ?? lead.accreditationBasis}`,
-  ];
-  if (lead.incomeDocsAvailable) lines.push(`Income documentation available on request: ${lead.incomeDocsAvailable}`);
-  if (lead.netWorthDocsAvailable) lines.push(`Net worth documentation available on request: ${lead.netWorthDocsAvailable}`);
-  if (lead.licenseType) lines.push(`License held: ${lead.licenseType} (active and in good standing: ${lead.licenseActive ?? "unspecified"})`);
-  if (lead.entityAssetRange) lines.push(`Entity total assets: ${lead.entityAssetRange}`);
-  if (lead.entityEquityOwnerCount) lines.push(`Entity equity owners: ${lead.entityEquityOwnerCount} (all independently accredited: ${lead.entityAllOwnersAccredited ?? "unspecified"})`);
-  if (lead.institutionType) lines.push(`Institution type: ${lead.institutionType}`);
-  if (lead.entityFormationDate) lines.push(`Entity formation date: ${lead.entityFormationDate}`);
-  if (lead.custodianName) lines.push(`IRA custodian: ${lead.custodianName}`);
-  lines.push(
-    `Third-party financing for this investment: ${lead.thirdPartyFinancing}`,
-    `How they heard about the offering: ${lead.howHeard || "not specified"}`,
-    `Verification certification acknowledged: ${yesNo(lead.verificationAcknowledged)}`,
+    "Accreditation basis: Self-certified only, not yet verified",
+    `Accredited investor certification checked: ${yesNo(lead.accreditedAcknowledged)}`,
     `Information-only acknowledged: ${yesNo(lead.noOfferAcknowledged)}`,
-  );
-  return lines.join("\n");
+  ].join("\n");
 }
 
 export async function createLeadRecord(lead: AccessLead): Promise<void> {
@@ -409,8 +352,6 @@ export async function createLeadRecord(lead: AccessLead): Promise<void> {
     fields[FIELDS.phone] = lead.phone;
     fields[FIELDS.phoneNumber] = lead.phone;
   }
-  const mappedTerm = lead.preferredTerm ? NOTE_TERM_MAP[lead.preferredTerm] : undefined;
-  if (mappedTerm) fields[FIELDS.noteTerm] = [mappedTerm];
 
   await upsertContactRecord(lead.email, fields, buildLeadNotes(lead), { stage: "lead", email: lead.email }, [
     FIELDS.phoneNumber,

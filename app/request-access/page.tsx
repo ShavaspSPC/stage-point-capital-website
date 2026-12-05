@@ -5,9 +5,9 @@ import { SiteFooter } from "../components/site/SiteFooter";
 import { RequestAccessFlow } from "../components/RequestAccessFlow";
 
 export const metadata: Metadata = {
-  title: "Request the Offering Memorandum | Stage Point Master, LLC",
+  title: "Receive the Private Placement Memorandum | Stage Point Master, LLC",
   description:
-    "Request the offering memorandum for the Stage Point Master secured promissory note offering. For accredited and qualified investors.",
+    "Submit the form to receive the Private Placement Memorandum for the Stage Point Master secured promissory note offering. For accredited and qualified investors.",
   robots: { index: false, follow: false },
 };
 

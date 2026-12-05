@@ -26,7 +26,7 @@ export function Team() {
           </p>
         </ScrollReveal>
 
-        <div className="mt-14 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-14 grid grid-cols-2 gap-5 sm:grid-cols-3 xl:grid-cols-6">
           {TEAM.map((member, i) => (
             <ScrollReveal key={member.slug} delay={i * 0.05} className="h-full">
               <Link
@@ -42,7 +42,7 @@ export function Team() {
                       // link's own label, so the photo adds nothing spoken.
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
+                      sizes="(min-width: 1280px) 190px, (min-width: 640px) 30vw, 45vw"
                       className="object-cover"
                       style={{ objectPosition: member.photoPosition ?? "top" }}
                     />
@@ -57,7 +57,7 @@ export function Team() {
                     </div>
                   )}
                 </div>
-                <div className="flex min-h-[88px] flex-1 flex-col justify-center p-5">
+                <div className="flex min-h-[88px] flex-1 flex-col justify-center p-4">
                   <p className="flex items-center justify-between gap-2 text-[15px] font-semibold text-institutional-navy">
                     {member.name}
                     <ArrowRightIcon

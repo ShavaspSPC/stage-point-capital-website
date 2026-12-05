@@ -140,7 +140,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
           <h2 className="font-[family-name:var(--font-display)] text-[1.5rem] leading-tight font-semibold tracking-[-0.015em] text-institutional-navy">
             The rest of the team
           </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((m) => (
               <li key={m.slug}>
                 <Link

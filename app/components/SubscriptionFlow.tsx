@@ -26,10 +26,6 @@ type PrefillData = Partial<{
   lenderName: string;
   lenderEmail: string;
   lenderPhone: string;
-  custodianName: string;
-  accreditationCategories: string[];
-  nonFinancingAcknowledged: boolean;
-  termMonths: number;
 }>;
 
 const ACCREDITATION_OPTIONS = [
@@ -113,10 +109,6 @@ export function SubscriptionFlow() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [prefilled, setPrefilled] = useState(false);
-  // Whether to show the full checklist on step 2 instead of the compact
-  // pre-filled summary. Starts false; flips true if the investor asks to
-  // change what they already told us in /request-access.
-  const [editingCategories, setEditingCategories] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -139,14 +131,6 @@ export function SubscriptionFlow() {
         ...(prefill.lenderName ? { lenderName: prefill.lenderName } : {}),
         ...(prefill.lenderEmail ? { lenderEmail: prefill.lenderEmail } : {}),
         ...(prefill.lenderPhone ? { lenderPhone: prefill.lenderPhone } : {}),
-        ...(prefill.custodianName ? { custodianName: prefill.custodianName } : {}),
-        ...(prefill.accreditationCategories?.length
-          ? { accreditationCategories: prefill.accreditationCategories }
-          : {}),
-        ...(typeof prefill.nonFinancingAcknowledged === "boolean"
-          ? { nonFinancingAcknowledged: prefill.nonFinancingAcknowledged }
-          : {}),
-        ...(prefill.termMonths ? { termMonths: prefill.termMonths } : {}),
       }));
       setPrefilled(true);
     } catch {
@@ -296,7 +280,7 @@ export function SubscriptionFlow() {
           </p>
           {prefilled && step === 1 && (
             <p className="mt-3 text-[13px] leading-relaxed text-steel-teal-deep">
-              We&apos;ve carried over the details from your offering memorandum request — please
+              We&apos;ve carried over the details from your Private Placement Memorandum request — please
               review them below before continuing.
             </p>
           )}
@@ -479,48 +463,28 @@ export function SubscriptionFlow() {
 
           {step === 2 && (
             <motion.div key="step-2" {...variants} transition={transition} className="space-y-6">
-              {prefilled && form.accreditationCategories.length > 0 && !editingCategories ? (
-                <div className="space-y-3 rounded-md border border-steel-teal bg-steel-teal-tint p-4">
-                  <p className={labelClass}>
-                    {form.investorKind === "ira"
-                      ? "Based on your earlier answers, the account owner certifies:"
-                      : "Based on your earlier answers, you certify:"}
-                  </p>
-                  <ul className="space-y-1.5 text-[14px] leading-relaxed text-neutral-ink">
-                    {form.accreditationCategories.map((value) => {
-                      const opt = ACCREDITATION_OPTIONS.find((o) => o.value === value);
-                      return <li key={value}>• {opt?.label ?? value}</li>;
-                    })}
-                  </ul>
-                  <button type="button" onClick={() => setEditingCategories(true)}
-                    className="text-[13px] font-semibold text-institutional-navy underline">
-                    This isn&apos;t right — let me choose again
-                  </button>
-                </div>
-              ) : (
-                <fieldset className="space-y-3">
-                  <legend className={`${labelClass} mb-1`}>
-                    {form.investorKind === "ira"
-                      ? "The account owner satisfies at least one of the following (check all that apply):"
-                      : "I certify that I satisfy at least one of the following (check all that apply):"}
-                  </legend>
-                  {ACCREDITATION_OPTIONS.map((opt) => {
-                    const checked = form.accreditationCategories.includes(opt.value);
-                    return (
-                      <label key={opt.value}
-                        className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] leading-relaxed transition-colors duration-150 ease-out-soft ${
-                          checked
-                            ? "border-steel-teal bg-steel-teal-tint text-neutral-ink"
-                            : "border-neutral-border bg-neutral-white text-neutral-slate hover:border-steel-teal"
-                        }`}>
-                        <input type="checkbox" checked={checked} onChange={() => toggleCategory(opt.value)}
-                          className="mt-1 h-4 w-4 shrink-0 accent-institutional-navy" />
-                        <span>{opt.label}</span>
-                      </label>
-                    );
-                  })}
-                </fieldset>
-              )}
+              <fieldset className="space-y-3">
+                <legend className={`${labelClass} mb-1`}>
+                  {form.investorKind === "ira"
+                    ? "The account owner satisfies at least one of the following (check all that apply):"
+                    : "I certify that I satisfy at least one of the following (check all that apply):"}
+                </legend>
+                {ACCREDITATION_OPTIONS.map((opt) => {
+                  const checked = form.accreditationCategories.includes(opt.value);
+                  return (
+                    <label key={opt.value}
+                      className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] leading-relaxed transition-colors duration-150 ease-out-soft ${
+                        checked
+                          ? "border-steel-teal bg-steel-teal-tint text-neutral-ink"
+                          : "border-neutral-border bg-neutral-white text-neutral-slate hover:border-steel-teal"
+                      }`}>
+                      <input type="checkbox" checked={checked} onChange={() => toggleCategory(opt.value)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-institutional-navy" />
+                      <span>{opt.label}</span>
+                    </label>
+                  );
+                })}
+              </fieldset>
 
               <label className="flex cursor-pointer gap-3 border-t border-neutral-border pt-5 text-[13px] leading-relaxed text-neutral-slate">
                 <input type="checkbox" checked={form.nonFinancingAcknowledged}

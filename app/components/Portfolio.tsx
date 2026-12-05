@@ -2,11 +2,11 @@ import { ScrollReveal } from "./ScrollReveal";
 import { StateBar } from "./StateBar";
 
 const LOAN_STATS = [
-  { label: "Active loans", value: "~80" },
+  { label: "Active loans", value: "~70" },
   { label: "Repeat borrowers", value: "80%+" },
-  { label: "Avg. face value", value: "~$500k" },
+  { label: "Avg. face value", value: "~$430k" },
   { label: "Loan term", value: "12 months" },
-  { label: "Avg. loan rate", value: "~16.5%" },
+  { label: "Avg. loan rate", value: "~16.2%" },
   { label: "Gross yield", value: "18%+" },
 ];
 

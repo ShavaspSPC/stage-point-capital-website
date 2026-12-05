@@ -15,7 +15,7 @@ import { OfferingSubnav } from "../../components/site/OfferingSubnav";
 export const metadata: Metadata = {
   title: "The Stage Point Master Note Offering",
   description:
-    "Stage Point Master, LLC offers secured promissory notes yielding 6.00% to 10.00% annually across terms from 3 to 60 months, backed by a 12-year track record of zero principal loss and first-lien real estate collateral. For accredited and qualified investors.",
+    "Stage Point Master, LLC offers secured promissory notes yielding 6.00% to 10.00% annually across terms from 3 to 60 months, backed by first-lien real estate collateral, with lending since 2013 and no principal loss since 2014. For accredited and qualified investors.",
 };
 
 export default function InvestPage() {

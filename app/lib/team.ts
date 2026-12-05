@@ -45,8 +45,8 @@ export const MANAGEMENT: TeamMember[] = [
   {
     slug: "clayton-rice",
     name: "Clayton Rice",
-    title: "Vice President & Head of Origination",
-    shortTitle: "Vice President & Head of Origination",
+    title: "Partner",
+    shortTitle: "Partner",
     photo: "/team/clayton-rice.png",
     // The source is nearly square and his chin sits close to its bottom edge, so
     // anchoring the crop to the bottom shows as much of the lower photo (and as
@@ -80,6 +80,16 @@ export const MANAGEMENT: TeamMember[] = [
       "Shavasp Quillen brings a multifaceted background in marketing, content creation, and business operations to his role as Marketing Lead at SPC. Prior to joining SPC, Shavasp founded Courtesy Attire, a premium activewear company. He also served as Paid Social Media Marketing Manager at Masterworks, where he achieved significant results in lead generation, brand building, and campaign optimization.",
       "Shavasp's experience extends beyond digital marketing. He previously held the position of producer at the North Fork TV Festival, where he managed all aspects of festival operations, including partnerships, budgeting, sales, and content curation.",
       "Shavasp holds a BSc (Honors) in Film and Literature from The University of Warwick and a MSc (First Class Honors) in Marketing from Queen Mary University London.",
+    ],
+  },
+  {
+    slug: "james-karasyov",
+    name: "James Karasyov",
+    title: "Investor Relations Associate",
+    shortTitle: "Investor Relations Associate",
+    photo: "/team/james-karasyov.jpg",
+    bio: [
+      "Prior to joining Stage Point Capital, James was an analyst at PilotShip Partners, a boutique capital introduction firm in Rowayton, CT.",
     ],
   },
 ];

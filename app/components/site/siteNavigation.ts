@@ -29,7 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
       {
         href: "/stage-point-master",
         label: "Stage Point Master",
-        blurb: "The feeder investors lend to.",
+        blurb: "The Special Purpose Vehicle investors lend to.",
       },
     ],
   },
@@ -59,7 +59,7 @@ export const NAV_ITEMS: NavItem[] = [
 // The note offering lives outside NAV_ITEMS because it is the conversion path,
 // not a peer of the informational pages. It gets the header's one button.
 export const OFFERING_HREF = "/offering";
-export const OFFERING_LABEL = "The Offering";
+export const OFFERING_LABEL = "For Investors";
 
 export const OFFICE = {
   street: "12 East 49th St. #1808",

@@ -7,7 +7,6 @@ const KEY_TERMS = [
 
 const PROVIDERS = [
   { label: "Fund Auditor", value: "Horowitz & Ullmann, P.C." },
-  { label: "Securities Legal Counsel", value: "Moss & Moss LLP" },
   { label: "Transfer Agent and Administrator", value: "Formidium" },
   { label: "Investment Manager", value: "Stage Point Capital, LLC (SEC Exempt Reporting Adviser)" },
 ];

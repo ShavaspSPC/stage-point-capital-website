@@ -7,7 +7,7 @@ export function TrackRecord() {
       <div className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
         <ScrollReveal className="max-w-2xl">
           <h2 className="font-[family-name:var(--font-display)] text-3xl leading-[1.15] font-medium text-institutional-navy md:text-4xl">
-            A track record built over twelve years.
+            A track record built over thirteen years.
           </h2>
           <p className="mt-5 max-w-[65ch] text-[1.0625rem] leading-relaxed text-neutral-slate">
             Stage Point Capital has executed this lending strategy since 2013, scaling from a

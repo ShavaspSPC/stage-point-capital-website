@@ -29,7 +29,7 @@ const VEHICLES = [
     href: "/stage-point-master",
     abbr: "SPM",
     name: "Stage Point Master",
-    role: "The feeder investors lend to",
+    role: "The Special Purpose Vehicle investors lend to",
     text: "Investors lend to SPM, an evergreen special purpose vehicle and the sole owner of SPF, the loan portfolio entity. Every dollar which investors lend to SPM via secured notes is invested directly in the operating entity, SPF.",
     image: "/images/spc-feature-1.jpg",
     alt: "The interior of a renovated multi-family residence",
