@@ -20,11 +20,11 @@ export function TrackRecord() {
           <ScrollReveal className="sm:col-span-2 lg:col-span-2 lg:row-span-2">
             <div className="flex h-full flex-col justify-center rounded-[10px] border border-neutral-border bg-navy-tint p-8 transition-[box-shadow,transform] duration-[240ms] ease-out-soft hover:-translate-y-0.5 hover:shadow-card-hover lg:p-10">
               <p className="font-[family-name:var(--font-sans)] text-6xl font-bold text-institutional-navy lg:text-7xl">
-                <CountUpStat value={50} suffix="th" />
+                <CountUpStat value={51} suffix="st" />
               </p>
               <p className="mt-3 text-[15px] font-medium text-neutral-slate">
-                Consecutive quarter of positive investor returns and audited annual financials
-                since inception in 2014.
+                Consecutive quarter of positive investor returns, through Q3 2026, with audited
+                annual financials since inception in 2014.
               </p>
             </div>
           </ScrollReveal>
