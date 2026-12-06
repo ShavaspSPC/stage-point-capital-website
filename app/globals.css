@@ -79,7 +79,58 @@ section[id] {
   animation: fade-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Button interaction. Mirrors the team cards: a slight lift and the brand teal
+   gathering around the edge. The halo is a spread shadow rather than a border
+   so the button never changes size, and the lift is skipped on touch screens,
+   where :hover sticks after a tap. Colours are literals because these rules
+   live outside @theme. The reduced-motion rule below shortens the transitions;
+   the lift itself is removed there as well. */
+@utility btn-lift {
+  transition-property: background-color, border-color, box-shadow, transform, color;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #66a7b8;
+      box-shadow:
+        0 0 0 3px rgba(102, 167, 184, 0.4),
+        0 8px 24px rgba(0, 32, 96, 0.14);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 100ms;
+  }
+}
+
+/* The same idea at chip scale, for selectable pills and bars. */
+@utility chip-lift {
+  transition-property: background-color, border-color, box-shadow, transform, color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 2px rgba(102, 167, 184, 0.35);
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 100ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .btn-lift:hover,
+  .chip-lift:hover {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

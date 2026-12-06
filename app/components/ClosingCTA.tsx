@@ -1,3 +1,4 @@
+import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { ScrollReveal } from "./ScrollReveal";
 import { BOOKING_URL } from "../lib/links";
 
@@ -17,17 +18,29 @@ export function ClosingCTA() {
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <a
               href="/request-access"
-              className="inline-flex w-full items-center justify-center rounded-md bg-white px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-institutional-navy transition-[background-color,transform] duration-150 ease-out-soft hover:bg-steel-teal-tint active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-md bg-white px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-institutional-navy btn-lift hover:bg-steel-teal-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal sm:w-auto"
             >
               Get the Private Placement Memorandum
+              <ArrowRightIcon
+                size={16}
+                weight="bold"
+                aria-hidden
+                className="ml-2.5 hidden shrink-0 transition-transform duration-150 ease-out-soft group-hover:translate-x-1 sm:block"
+              />
             </a>
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center rounded-md border-[1.5px] border-white/40 px-6 py-[14px] text-[15px] sm:whitespace-nowrap font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-white/10 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-md border-[1.5px] border-white/40 px-6 py-[14px] text-[15px] sm:whitespace-nowrap font-semibold text-white btn-lift hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal sm:w-auto"
             >
               Schedule a Meeting
+              <ArrowUpRightIcon
+                size={16}
+                weight="bold"
+                aria-hidden
+                className="ml-2.5 shrink-0 transition-transform duration-150 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           </div>
 

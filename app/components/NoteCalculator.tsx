@@ -571,7 +571,7 @@ export function NoteCalculator() {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setTermIndex(i)}
-                          className={`rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-150 ease-out-soft pointer-coarse:min-h-11 pointer-coarse:px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal ${
+                          className={`rounded-full border px-3.5 py-1.5 text-[13px] font-semibold chip-lift pointer-coarse:min-h-11 pointer-coarse:px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal ${
                             isSelected
                               ? "border-institutional-navy bg-institutional-navy text-neutral-white"
                               : "border-neutral-border text-neutral-slate hover:border-steel-teal hover:text-institutional-navy"

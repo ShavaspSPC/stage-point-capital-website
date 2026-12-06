@@ -307,7 +307,7 @@ export function SubscriptionFlow() {
                   ] as const).map(([kind, label]) => (
                     <label
                       key={kind}
-                      className={`flex-1 cursor-pointer rounded-md border-[1.5px] px-3 py-2.5 text-center text-[14px] font-medium transition-colors duration-150 ease-out-soft ${
+                      className={`flex-1 cursor-pointer rounded-md border-[1.5px] px-3 py-2.5 text-center text-[14px] font-medium chip-lift ${
                         form.investorKind === kind
                           ? "border-institutional-navy bg-navy-tint text-institutional-navy"
                           : "border-neutral-border text-neutral-slate hover:border-steel-teal"
@@ -454,7 +454,7 @@ export function SubscriptionFlow() {
                   Back to overview
                 </Link>
                 <button type="button" onClick={() => goToStep(2)}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                   Continue
                 </button>
               </div>
@@ -473,7 +473,7 @@ export function SubscriptionFlow() {
                   const checked = form.accreditationCategories.includes(opt.value);
                   return (
                     <label key={opt.value}
-                      className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] leading-relaxed transition-colors duration-150 ease-out-soft ${
+                      className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] leading-relaxed chip-lift ${
                         checked
                           ? "border-steel-teal bg-steel-teal-tint text-neutral-ink"
                           : "border-neutral-border bg-neutral-white text-neutral-slate hover:border-steel-teal"
@@ -506,7 +506,7 @@ export function SubscriptionFlow() {
                   Back
                 </button>
                 <button type="button" onClick={() => goToStep(3)}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                   Continue
                 </button>
               </div>
@@ -541,7 +541,7 @@ export function SubscriptionFlow() {
                   ["reinvest", "Reinvest for principal appreciation"],
                 ] as const).map(([value, label]) => (
                   <label key={value}
-                    className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] transition-colors duration-150 ease-out-soft ${
+                    className={`flex cursor-pointer gap-3 rounded-md border p-4 text-[14px] chip-lift ${
                       form.distributionElection === value
                         ? "border-steel-teal bg-steel-teal-tint text-neutral-ink"
                         : "border-neutral-border bg-neutral-white text-neutral-slate hover:border-steel-teal"
@@ -592,7 +592,7 @@ export function SubscriptionFlow() {
                   Back
                 </button>
                 <button type="button" onClick={handleSubmit} disabled={submitting}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
                   {submitting ? "Submitting..." : "Submit subscription"}
                 </button>
               </div>
@@ -621,7 +621,7 @@ export function SubscriptionFlow() {
                 or (401) 227-5775.
               </p>
               <Link href="/"
-                className="mt-8 inline-flex items-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy transition-colors duration-150 ease-out-soft hover:bg-navy-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                className="mt-8 inline-flex items-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy btn-lift hover:bg-navy-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                 Return to overview
               </Link>
             </motion.div>

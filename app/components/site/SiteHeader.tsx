@@ -163,7 +163,7 @@ export function SiteHeader() {
         <div className="hidden shrink-0 lg:block">
           <Link
             href={OFFERING_HREF}
-            className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+            className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
           >
             {OFFERING_LABEL}
           </Link>
@@ -218,7 +218,7 @@ export function SiteHeader() {
           </nav>
           <Link
             href={OFFERING_HREF}
-            className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-institutional-navy px-6 py-3.5 text-[15px] font-semibold text-white transition-transform duration-150 ease-out-soft active:scale-[0.98]"
+            className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-institutional-navy px-6 py-3.5 text-[15px] font-semibold text-white btn-lift"
           >
             {OFFERING_LABEL}
           </Link>
