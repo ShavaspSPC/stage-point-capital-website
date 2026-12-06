@@ -10,7 +10,7 @@ export function ClosingCTA() {
             Let&apos;s talk about your allocation.
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/75">
-            Request the Private Placement Memorandum, or schedule a meeting with the team to walk
+            Get the Private Placement Memorandum, or schedule a meeting with the team to walk
             through the note terms and the portfolio behind them.
           </p>
 
@@ -19,7 +19,7 @@ export function ClosingCTA() {
               href="/request-access"
               className="inline-flex w-full items-center justify-center rounded-md bg-white px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-institutional-navy transition-[background-color,transform] duration-150 ease-out-soft hover:bg-steel-teal-tint active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal sm:w-auto"
             >
-              Request the Private Placement Memorandum
+              Get the Private Placement Memorandum
             </a>
             <a
               href={BOOKING_URL}

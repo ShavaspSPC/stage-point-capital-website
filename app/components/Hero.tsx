@@ -50,7 +50,7 @@ export function Hero() {
               href="/request-access"
               className="inline-flex items-center justify-center rounded-md bg-institutional-navy px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
             >
-              Request the Private Placement Memorandum
+              Get the Private Placement Memorandum
             </a>
             <a
               href={BOOKING_URL}
