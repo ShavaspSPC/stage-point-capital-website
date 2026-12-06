@@ -3,6 +3,11 @@ import { ScrollReveal } from "./ScrollReveal";
 import { BOOKING_URL } from "../lib/links";
 import { YIELD_HIGH, YIELD_LOW } from "../lib/rates";
 
+// Facts the rest of the page already states (the track record and protection
+// sections), repeated here so the first screen carries evidence as well as an
+// offer. Nothing new is claimed.
+const HERO_PROOF = ["Lending since 2013", "$205M+ originated", "First-lien secured"];
+
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-neutral-white">
@@ -15,20 +20,32 @@ export function Hero() {
           <p className="text-[13px] font-semibold tracking-[0.08em] text-steel-teal-deep uppercase">
             Stage Point Master, LLC
           </p>
-          <h1 className="mt-4 max-w-xl font-[family-name:var(--font-display)] text-[2.5rem] leading-[1.08] font-medium text-institutional-navy md:text-5xl lg:text-[3.25rem]">
+          <h1 className="mt-3 max-w-xl font-[family-name:var(--font-display)] text-[2.25rem] leading-[1.08] font-medium text-institutional-navy md:text-[2.75rem] lg:text-[2.75rem]">
             A high-yield secured promissory note offering.
           </h1>
 
-          <div className="mt-8 max-w-lg border-t border-neutral-border pt-6">
-            <p className="font-[family-name:var(--font-sans)] text-4xl font-bold tabular-nums text-institutional-navy md:text-[2.75rem]">
-              {YIELD_LOW} to {YIELD_HIGH}
+          {/* The rate is the payoff of the page, so it is the largest thing on
+              the screen and sits on its own tinted panel: size and isolation
+              are what make one element stand out from its neighbours. The
+              label above names it, and the line below says what the range
+              spans, so the number is never read without its context. */}
+          <div className="mt-6 max-w-xl rounded-lg bg-navy-tint px-6 py-4">
+            <p className="text-[12px] font-semibold tracking-[0.08em] text-steel-teal-deep uppercase">
+              Annual yield
             </p>
-            <p className="mt-2 text-[15px] text-neutral-slate">
-              Annual yields across eight terms, from 3 to 60 months.
+            <p className="mt-1 font-[family-name:var(--font-sans)] text-[2.5rem] leading-none font-bold tracking-tight whitespace-nowrap tabular-nums text-institutional-navy sm:text-[3.5rem] lg:text-[4.5rem]">
+              {YIELD_LOW}
+              <span className="mx-[0.3em] align-middle text-[0.34em] font-semibold tracking-normal text-neutral-mist uppercase">
+                to
+              </span>
+              {YIELD_HIGH}
+            </p>
+            <p className="mt-2 text-[14px] leading-snug text-neutral-slate">
+              Fixed rate by note term, across eight terms from 3 to 60 months.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="/request-access"
               className="inline-flex items-center justify-center rounded-md bg-institutional-navy px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-white transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-deep active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
@@ -45,9 +62,26 @@ export function Hero() {
             </a>
           </div>
 
-          <p className="mt-5 text-sm text-neutral-mist">
-            For accredited and qualified investors.
+          {/* Reassurance sits directly under the buttons, where the hesitation
+              happens: what the form costs the visitor, and who the offering is
+              for. Proof follows, since a stranger asked to act wants to know
+              the firm is real before they do. */}
+          <p className="mt-3 text-[13px] text-neutral-mist">
+            Short form, instant download. For accredited and qualified investors.
           </p>
+
+          <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-neutral-slate">
+            {HERO_PROOF.map((item, i) => (
+              <li key={item} className="flex items-center gap-3">
+                {i > 0 && (
+                  <span aria-hidden className="text-neutral-border">
+                    &bull;
+                  </span>
+                )}
+                <span className="font-semibold text-institutional-navy">{item}</span>
+              </li>
+            ))}
+          </ul>
         </ScrollReveal>
 
         <ScrollReveal delay={0.08} className="relative">
