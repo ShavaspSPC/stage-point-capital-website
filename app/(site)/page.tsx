@@ -197,7 +197,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/offering"
-              className="group inline-flex shrink-0 items-center gap-2.5 rounded-md bg-neutral-white px-7 py-4 text-[15px] font-semibold whitespace-nowrap text-institutional-navy transition-[background-color,transform] duration-150 ease-out-soft hover:bg-navy-tint active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+              className="group inline-flex shrink-0 items-center gap-2.5 rounded-md bg-neutral-white px-7 py-4 text-[15px] font-semibold whitespace-nowrap text-institutional-navy btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
             >
               View the offering
               <ArrowRightIcon

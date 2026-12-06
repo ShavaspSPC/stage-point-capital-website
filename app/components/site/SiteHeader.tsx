@@ -14,6 +14,9 @@ import { OFFERING_HREF, OFFERING_LABEL, NAV_ITEMS } from "./siteNavigation";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  // On the offering page itself the "For Investors" button would point at the
+  // page you are already on, so it is not offered there.
+  const onOffering = pathname.replace(/\/$/, "") === OFFERING_HREF;
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -160,14 +163,24 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 lg:block">
-          <Link
-            href={OFFERING_HREF}
-            className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+        {onOffering ? (
+          // An invisible stand-in keeps the menu where it is on every other page.
+          <div
+            aria-hidden
+            className="invisible hidden shrink-0 rounded-md px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap lg:block"
           >
             {OFFERING_LABEL}
-          </Link>
-        </div>
+          </div>
+        ) : (
+          <div className="hidden shrink-0 lg:block">
+            <Link
+              href={OFFERING_HREF}
+              className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+            >
+              {OFFERING_LABEL}
+            </Link>
+          </div>
+        )}
 
         <button
           type="button"
@@ -216,12 +229,14 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <Link
-            href={OFFERING_HREF}
-            className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-institutional-navy px-6 py-3.5 text-[15px] font-semibold text-white btn-lift"
-          >
-            {OFFERING_LABEL}
-          </Link>
+          {!onOffering && (
+            <Link
+              href={OFFERING_HREF}
+              className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-institutional-navy px-6 py-3.5 text-[15px] font-semibold text-white btn-lift"
+            >
+              {OFFERING_LABEL}
+            </Link>
+          )}
         </div>
       )}
     </header>
