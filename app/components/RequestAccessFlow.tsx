@@ -238,7 +238,7 @@ export function RequestAccessFlow() {
                 <input type="checkbox" checked={form.accreditedAcknowledged}
                   onChange={(e) => update("accreditedAcknowledged", e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 accent-institutional-navy" />
-                <span>I am an accredited investor as defined in Rule 501(a) of Regulation D. I understand Stage Point must verify this, and may request supporting documentation, before accepting any subscription.</span>
+                <span>I am an accredited investor as defined in Rule 501(a) of Regulation D. I understand Stage Point will verify this, by reviewing supporting documentation or a third-party confirmation, before accepting any subscription.</span>
               </label>
               <label className="flex cursor-pointer gap-3 text-[13px] leading-relaxed text-neutral-slate">
                 <input type="checkbox" checked={form.noOfferAcknowledged}
