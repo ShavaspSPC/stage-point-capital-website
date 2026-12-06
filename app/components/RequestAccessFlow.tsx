@@ -14,9 +14,9 @@ import { trackLead } from "../lib/analytics";
 
 const INVESTOR_TYPES = [
   "Individual",
-  "Joint (with spouse or spousal equivalent)",
-  "Entity (LLC, trust, corporation, or partnership)",
-  "Retirement account (IRA or other)",
+  "Joint (spouse or partner)",
+  "Entity (LLC, trust, etc.)",
+  "Retirement account (IRA)",
 ];
 
 const INVESTMENT_RANGES = [
@@ -31,8 +31,8 @@ const PPM_HREF = "/documents/Stage-Point-Master-PPM.pdf";
 type InvestorCategory = "individual" | "entity" | "ira";
 
 function investorCategory(investorType: string): InvestorCategory {
-  if (investorType === "Entity (LLC, trust, corporation, or partnership)") return "entity";
-  if (investorType === "Retirement account (IRA or other)") return "ira";
+  if (investorType === "Entity (LLC, trust, etc.)") return "entity";
+  if (investorType === "Retirement account (IRA)") return "ira";
   return "individual";
 }
 
@@ -158,9 +158,16 @@ export function RequestAccessFlow() {
     : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 } };
 
   return (
-    <div className="mx-auto w-full max-w-xl">
+    <div
+      className={
+        sent
+          ? "mx-auto w-full max-w-xl"
+          : "mx-auto w-full max-w-5xl lg:grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start lg:gap-16"
+      }
+    >
+      {/* Side by side on a laptop so the whole form shows on page load. */}
       {!sent && (
-        <div className="mb-8">
+        <div className="mb-8 lg:mb-0 lg:pt-2">
           <p className="text-[13px] font-semibold tracking-[0.08em] text-steel-teal-deep uppercase">
             Stage Point Master, LLC
           </p>
@@ -173,9 +180,9 @@ export function RequestAccessFlow() {
         </div>
       )}
 
-      <div className="rounded-lg border border-neutral-border bg-neutral-white p-6 sm:p-8">
+      <div className="rounded-lg border border-neutral-border bg-neutral-white p-6 sm:p-7">
         {!sent ? (
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label htmlFor="firstName" className={labelClass}>First name</label>
@@ -189,39 +196,41 @@ export function RequestAccessFlow() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="email" className={labelClass}>Email</label>
-              <input id="email" type="email" className={inputClass} value={form.email}
-                onChange={(e) => update("email", e.target.value)} autoComplete="email" />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor="email" className={labelClass}>Email</label>
+                <input id="email" type="email" className={inputClass} value={form.email}
+                  onChange={(e) => update("email", e.target.value)} autoComplete="email" />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="phone" className={labelClass}>
+                  Phone <span className="font-normal text-neutral-mist">(optional)</span>
+                </label>
+                <input id="phone" type="tel" className={inputClass} value={form.phone}
+                  onChange={(e) => update("phone", e.target.value)} autoComplete="tel" />
+              </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="phone" className={labelClass}>
-                Phone <span className="font-normal text-neutral-mist">(optional)</span>
-              </label>
-              <input id="phone" type="tel" className={inputClass} value={form.phone}
-                onChange={(e) => update("phone", e.target.value)} autoComplete="tel" />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor="investorType" className={labelClass}>Investor type</label>
+                <select id="investorType" className={inputClass} value={form.investorType}
+                  onChange={(e) => update("investorType", e.target.value)}>
+                  <option value="" disabled>Select one</option>
+                  {INVESTOR_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="investmentRange" className={labelClass}>Intended investment</label>
+                <select id="investmentRange" className={inputClass} value={form.investmentRange}
+                  onChange={(e) => update("investmentRange", e.target.value)}>
+                  <option value="" disabled>Select a range</option>
+                  {INVESTMENT_RANGES.map((r) => <option key={r} value={r}>{r}</option>)}
+                </select>
+              </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="investorType" className={labelClass}>Investor type</label>
-              <select id="investorType" className={inputClass} value={form.investorType}
-                onChange={(e) => update("investorType", e.target.value)}>
-                <option value="" disabled>Select one</option>
-                {INVESTOR_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="investmentRange" className={labelClass}>Intended investment</label>
-              <select id="investmentRange" className={inputClass} value={form.investmentRange}
-                onChange={(e) => update("investmentRange", e.target.value)}>
-                <option value="" disabled>Select a range</option>
-                {INVESTMENT_RANGES.map((r) => <option key={r} value={r}>{r}</option>)}
-              </select>
-            </div>
-
-            <div className="space-y-3 border-t border-neutral-border pt-5">
+            <div className="space-y-3 border-t border-neutral-border pt-4">
               <label className="flex cursor-pointer gap-3 text-[13px] leading-relaxed text-neutral-slate">
                 <input type="checkbox" checked={form.accreditedAcknowledged}
                   onChange={(e) => update("accreditedAcknowledged", e.target.checked)}

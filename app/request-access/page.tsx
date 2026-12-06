@@ -37,7 +37,7 @@ export default function RequestAccessPage() {
       </header>
 
       <main className="flex-1 bg-neutral-paper">
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 py-10 lg:py-12">
           <RequestAccessFlow />
         </div>
       </main>
