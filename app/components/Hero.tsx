@@ -49,7 +49,7 @@ export function Hero() {
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="/request-access"
-              className="group inline-flex items-center justify-center rounded-md bg-institutional-navy px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+              className="group inline-flex items-center justify-center rounded-md bg-institutional-navy px-6 py-4 text-center text-[15px] sm:whitespace-nowrap font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
             >
               Get the Private Placement Memorandum
               <ArrowRightIcon
@@ -63,7 +63,7 @@ export function Hero() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center rounded-md border-[1.5px] border-institutional-navy px-6 py-[14px] text-[15px] sm:whitespace-nowrap font-semibold text-institutional-navy btn-lift hover:bg-navy-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+              className="group inline-flex items-center justify-center rounded-md border-[1.5px] border-institutional-navy px-6 py-[14px] text-[15px] sm:whitespace-nowrap font-semibold text-institutional-navy btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
             >
               Schedule a Meeting
               <ArrowUpRightIcon

@@ -454,7 +454,7 @@ export function SubscriptionFlow() {
                   Back to overview
                 </Link>
                 <button type="button" onClick={() => goToStep(2)}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                   Continue
                 </button>
               </div>
@@ -506,7 +506,7 @@ export function SubscriptionFlow() {
                   Back
                 </button>
                 <button type="button" onClick={() => goToStep(3)}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                   Continue
                 </button>
               </div>
@@ -592,7 +592,7 @@ export function SubscriptionFlow() {
                   Back
                 </button>
                 <button type="button" onClick={handleSubmit} disabled={submitting}
-                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
+                  className="inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
                   {submitting ? "Submitting..." : "Submit subscription"}
                 </button>
               </div>
@@ -621,7 +621,7 @@ export function SubscriptionFlow() {
                 or (401) 227-5775.
               </p>
               <Link href="/"
-                className="mt-8 inline-flex items-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy btn-lift hover:bg-navy-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                className="mt-8 inline-flex items-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                 Return to overview
               </Link>
             </motion.div>

@@ -254,7 +254,7 @@ export function RequestAccessFlow() {
                 Back to overview
               </Link>
               <button type="submit" disabled={submitting}
-                className="group inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
+                className="group inline-flex items-center rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal disabled:cursor-not-allowed disabled:opacity-60">
                 {submitting ? "Submitting..." : "Submit"}
                 {!submitting && <ArrowRightIcon size={16} weight="bold" aria-hidden className="ml-2.5 transition-transform duration-150 ease-out-soft group-hover:translate-x-1" />}
               </button>
@@ -283,14 +283,14 @@ export function RequestAccessFlow() {
 
             <div className="mx-auto mt-8 flex max-w-sm flex-col gap-3 sm:flex-row sm:justify-center">
               <a href={PPM_HREF} download
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-institutional-navy px-7 py-3 text-[15px] font-semibold text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden className="transition-transform duration-150 ease-out-soft group-hover:translate-y-0.5">
                   <path d="M8 1.5v9M4.5 7l3.5 3.5L11.5 7M2 13.5h12" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 Download the memorandum
               </a>
               <Link href="/subscribe"
-                className="group inline-flex items-center justify-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy btn-lift hover:bg-navy-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
+                className="group inline-flex items-center justify-center rounded-md border-[1.5px] border-institutional-navy px-7 py-3 text-[15px] font-semibold text-institutional-navy btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal">
                 Continue to subscribe
                 <ArrowRightIcon size={16} weight="bold" aria-hidden className="ml-2.5 transition-transform duration-150 ease-out-soft group-hover:translate-x-1" />
               </Link>

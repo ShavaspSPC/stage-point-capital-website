@@ -163,7 +163,7 @@ export function SiteHeader() {
         <div className="hidden shrink-0 lg:block">
           <Link
             href={OFFERING_HREF}
-            className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white btn-lift hover:bg-navy-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
+            className="inline-flex items-center rounded-md bg-institutional-navy px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap text-white btn-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steel-teal"
           >
             {OFFERING_LABEL}
           </Link>
